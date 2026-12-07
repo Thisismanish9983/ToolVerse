@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-accent: #f97316;
+  --color-accent-hover: #ea580c;
+  --color-charcoal: #171717;
+  --color-offwhite: #f7f7f5;
+  --color-muted: #777777;
+  --color-border-light: #e8e8e8;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg-primary: light-dark(#ffffff, #121212);
+  --bg-secondary: light-dark(#f7f7f5, #171717);
+  --bg-elevated: light-dark(#ffffff, #1d1d1d);
+  --bg-subtle: light-dark(#f1f1ee, #242424);
+  --bg-dark-section: #171717;
+
+  --text-primary: light-dark(#171717, #f5f5f4);
+  --text-secondary: light-dark(#777777, #a3a3a3);
+  --text-muted: light-dark(#666666, #8f8f8f);
+
+  --border-color: light-dark(#e8e8e8, #2b2b2b);
+  --border-strong: light-dark(#d4d4d0, #3d3d3d);
+
+  --accent-color: #f97316;
+  --accent-hover: #ea580c;
+  --accent-soft: light-dark(rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.16));
+
+  --scrollbar-track: light-dark(#f7f7f5, #171717);
+  --scrollbar-thumb: light-dark(#c7c7c2, #444444);
+
+  accent-color: var(--accent-color);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Fallback for browsers without light-dark() */
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f7f7f5;
+    --bg-elevated: #ffffff;
+    --bg-subtle: #f1f1ee;
+    --text-primary: #171717;
+    --text-secondary: #777777;
+    --text-muted: #666666;
+    --border-color: #e8e8e8;
+    --border-strong: #d4d4d0;
+    --accent-soft: rgba(249, 115, 22, 0.1);
+  }
+
+  [data-theme="dark"] {
+    --bg-primary: #121212;
+    --bg-secondary: #171717;
+    --bg-elevated: #1d1d1d;
+    --bg-subtle: #242424;
+    --text-primary: #f5f5f4;
+    --text-secondary: #a3a3a3;
+    --text-muted: #8f8f8f;
+    --border-color: #2b2b2b;
+    --border-strong: #3d3d3d;
+    --accent-soft: rgba(249, 115, 22, 0.16);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background-color: rgba(249, 115, 22, 0.22);
+  color: var(--text-primary);
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Native <dialog> modal rules per modern web guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border-radius: 1.25rem;
+  padding: 0;
+  max-width: min(92vw, 40rem);
+  width: 100%;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.28);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(23, 23, 23, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+/* Form validation after user interaction */
+.tv-field-error {
+  display: none;
+  color: #dc2626;
+  font-size: 0.8125rem;
+  margin-top: 0.375rem;
+  font-weight: 500;
+}
+
+.tv-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626 !important;
+}
+
+.tv-input:is(:user-invalid, .user-invalid-fallback) + .tv-field-error,
+.tv-field:has(.tv-input:is(:user-invalid, .user-invalid-fallback)) .tv-field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.tv-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #16a34a;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle utility classes backed by theme tokens */
+.surface-primary {
+  background-color: var(--bg-primary);
+}
+.surface-secondary {
+  background-color: var(--bg-secondary);
+}
+.surface-elevated {
+  background-color: var(--bg-elevated);
+}
+.surface-subtle {
+  background-color: var(--bg-subtle);
+}
+.text-ink {
+  color: var(--text-primary);
+}
+.text-muted-ink {
+  color: var(--text-secondary);
+}
+.border-token {
+  border-color: var(--border-color);
+}

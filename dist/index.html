@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('toolverse_color_scheme');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta && (saved === 'light' || saved === 'dark')) {
+            meta.content = saved;
+          }
+          var resolved = (saved === 'light' || saved === 'dark')
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+          document.documentElement.dataset.theme = resolved;
+        } catch (e) {}
+      })();
+    </script>
+    <title>ToolVerse — Discover, Compare & Review Modern Software</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-C01_Ine8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DTQ3IGtn.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
